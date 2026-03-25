@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+
+        /* 🌷 ADD YOUR BACKGROUND HERE */
+        background: url('back.jpg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+
+        overflow-x: hidden;
+        text-align: center;
+        color: white;
+    }
+
+    h1 {
+    font-size: 3rem;
+    margin-top: 30px;
+    color: #ff1493;
+    text-shadow:
+        0 0 5px #ff1493,
+        0 0 15px #ff1493,
+        0 0 30px #ff1493,
+        0 0 60px #ff1493;
+    animation: fadeIn 1.5s ease-in-out;
+}
+    .message-box {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(5px);
+    padding: 25px;
+    border-radius: 18px;
+    width: 85%;
+    max-width: 750px;
+    margin: 25px auto;
+    font-size: 1.3rem;
+    color: black;
+    line-height: 1.6;
+    z-index: 9999;
+    position: relative;
+    min-height: 200px;
+    max-height: none;
+}
+    .photo {
+        width: 260px;
+        height: 260px;
+
+        /* 🌸 ADD YOUR MAIN PHOTO HERE */
+        background: url('main.jpg');
+
+        background-size: cover;
+        background-position: center;
+        border-radius: 20px;
+        margin: 20px auto;
+        box-shadow: 0 0 20px rgba(0,0,0,0.4);
+        animation: zoomIn 2s ease-in-out;
+    }
+
+    /* Slideshow */
+    #slideImage {
+        width: 260px;
+        height: 260px;
+        border-radius: 20px;
+        object-fit: cover;
+        box-shadow: 0 0 20px rgba(0,0,0,0.4);
+        margin-top: 20px;
+    }
+
+    button {
+        padding: 12px 20px;
+        margin: 10px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        color: white;
+    }
+    .music-btn { background: #ff6b81; }
+    .confetti-btn { background: #45b7d1; }
+
+    /* Floating emojis */
+    .emoji {
+        position: absolute;
+        font-size: 2rem;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+        50% { opacity: 1; }
+        100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+    @keyframes zoomIn { from {transform:scale(0.5);opacity:0;} to {transform:scale(1);opacity:1;} }
+    @keyframes fall { 0% {transform:translateY(0);} 100% {transform:translateY(100vh);} }
+</style>
+</head>
+
+<body>
+
+<h1>💗 Happpyyy birthdayyy myyy foreverrrr 💗</h1>
+
+<div class="photo"></div>
+
+<div class="message-box" id="typeText"></div>
+
+<!-- Buttons -->
+<button class="music-btn" onclick="playMusic()">play this </button>
+<button class="confetti-btn" onclick="startConfetti()">press for love </button>
+
+<!-- Slideshow -->
+<img id="slideImage" src="photo1.jpg">
+
+<audio id="bgmusic" loop>
+    <!-- 🌟 ADD YOUR MUSIC FILE HERE -->
+    <source src="sg.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* 🌷 TYPEWRITER EFFECT — Add your paragraph here */
+const message = "Happiest birthday my beloved, my one and only, my sweetheart, my love, my baby. It’s been twenty years since you were born and millions of years ago you were written next to me. How crazy our journey has been, so many ups and downs, but still we are here, thriving for our dreams. I’m genuinely sorry for all the pain I’ve caused you. I mean, I’m the worst human when it comes to having the most sensible heart. But I’m still here loving you. Nothing in this world can remove my love towards you. We are here to be together forever and eternally. Nothing can break us. Oh, how mesmerising the moments we had together—those silly jokes, late night calls, texts, gossips. Meraa sabse pyaara dost. We were never strangers to each other. At some point I came to the conclusion that we’re more than best friends when I realised you’re my door ka cousin, but ahh lol oh to me when I realised we are made to be lovers, soulmates. We are going to be husband and wife, mumma and pappa to our kids. I really pray we pass all these bad comings soon and spend our life together. Let us skip this bad part. This seems more like an apology letter than a birthday wish lol. Happiest birthday my love. You’re everything to me. You will be the one and only till the end. I love youuuu! 💗🌸✨";
+let i = 0;
+
+function typeWriter() {
+    if (i < message.length) {
+        document.getElementById("typeText").innerHTML = message.substring(0, i + 1);
+        i++;
+        setTimeout(typeWriter, 50);
+    }
+}
+typeWriter();
+
+/* Music */
+const audio = document.getElementById("bgmusic");
+function playMusic() { audio.play(); }
+
+/* Slideshow — Add more photos if you want */
+const slides = ["ph1.jpg", "ph2.jpg", "ph3.jpg","ph4.jpg","ph5.jpg","ph6.jpg","ph7.jpg",];
+let slideIndex = 0;
+
+setInterval(() => {
+    slideIndex = (slideIndex + 1) % slides.length;
+    document.getElementById("slideImage").src = slides[slideIndex];
+}, 2500);
+
+/* Confetti Explosion */
+function startConfetti() {
+    for (let i = 0; i < 150; i++) {
+        const conf = document.createElement("div");
+        conf.innerText = "😘";
+        conf.style.position = "absolute";
+        conf.style.left = Math.random() * 100 + "vw";
+        conf.style.top = Math.random() * -20 + "vh";
+        conf.style.fontSize = "1.5rem";
+        conf.style.animation = "fall 3s linear";
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 3000);
+    }
+}
+
+/* Floating emojis continuously */
+const emojis = ["🎂","✨","💖","🎉","🌷","💝"];
+setInterval(() => {
+    const e = document.createElement("div");
+    e.classList.add("emoji");
+    e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    e.style.left = Math.random() * 100 + "vw";
+    e.style.animationDuration = (4 + Math.random() * 4) + "s";
+    document.body.appendChild(e);
+    setTimeout(() => e.remove(), 7000);
+}, 500);
+</script>
+
+</body>
+</html>
